@@ -1,14 +1,15 @@
 # from ingestion.crypto_api import get_top_coins
 # df = get_top_coins(limit=5)
-# print(df.columns)
+# print(df)
 
 # from database.db_handler import create_table_from_sql
 # create_table_from_sql()
+
 # from scripts.fetch_history import fetch_coin_history
 # import os
 
 # if __name__ == "__main__":
-#     coin = "bitcoin"      # change to any coin id you like
+#     coin = "figure-heloc"      # change to any coin id you like
 #     out_dir = "data"
 #     os.makedirs(out_dir, exist_ok=True)
 
@@ -23,10 +24,10 @@
 
 # run_backfill()
 
-# from ingestion.email_alerts import notify_error
+from ingestion.email_alerts import notify_error
 
-# if __name__ == "__main__":
-#     notify_error("🧪 This is a test alert from Global Market Pulse.")
+if __name__ == "__main__":
+    notify_error("🧪 This is a test alert from Global Market Pulse.")
 
 
 # from ingestion.schedular import job
@@ -46,3 +47,13 @@
 #     print("✅ Metrics inserted.")
 # else:
 #     print("⚠️ No data to insert.")
+
+
+# from processing.compute_metrics import compute_historical_metrics  # adjust import path if needed
+# from database.db_handler import insert_crypto_metrics
+
+# for gran in ["hourly", "daily"]:
+#     hist_df = compute_historical_metrics(granularity=gran)
+#     if not hist_df.empty:
+#         insert_crypto_metrics(hist_df)
+#         print(f"Inserted {len(hist_df)} historical {gran} metric rows.")

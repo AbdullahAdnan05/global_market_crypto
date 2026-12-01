@@ -157,7 +157,9 @@ def register_overview_callbacks(app):
         # 🧼 Format columns
         df["price"] = df["price"].round(2)
         df["market_cap"] = df["market_cap"].apply(lambda x: f"${x:,.0f}")
-        df["percentage_change_24h"] = df["percentage_change_24h"].round(2).astype(str) + " %"
+        # df["percentage_change_24h"] = df["percentage_change_24h"].round(2).astype(str) + " %"
+        df["percentage_change_24h"] = pd.to_numeric(df["percentage_change_24h"], errors="coerce").round(2).astype(str) + " %"
+
         df["timestamp"] = pd.to_datetime(df["timestamp"]).dt.strftime("%Y-%m-%d %H:%M")
 
         # 🧩 Prepare table structure

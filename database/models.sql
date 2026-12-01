@@ -2,7 +2,7 @@ CREATE TABLE IF NOT EXISTS crypto_prices(
     id INT AUTO_INCREMENT PRIMARY KEY,
     coin_id VARCHAR(50),
     symbol VARCHAR(50),
-    price DECIMAL(18, 4),
+    price DECIMAL(24, 4),
     market_cap BIGINT,
     volume BIGINT,
     percentage_change_24h FLOAT,
